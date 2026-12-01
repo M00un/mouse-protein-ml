@@ -1,6 +1,6 @@
 # Mouse protein expression classification
 
-Can 77 protein-expression measurements from the cerebral cortex identify which of eight experimental groups a previously unseen mouse belongs to? This project uses the [UCI Mice Protein Expression dataset](https://archive.ics.uci.edu/dataset/342/mice+protein+expression) to build a logistic regression baseline and evaluate it on held-out animals.
+Can 77 protein-expression measurements from the cerebral cortex identify which of eight experimental groups a previously unseen mouse belongs to? This project uses the [UCI Mice Protein Expression dataset](https://archive.ics.uci.edu/dataset/342/mice+protein+expression) to compare logistic regression with a most-frequent-class baseline on held-out mice.
 
 ## Dataset
 
@@ -16,18 +16,30 @@ Each class contains 7–10 mice. Genotype, treatment, and behavior define the cl
 
 ## Modeling and validation
 
-The model uses three-fold stratified group cross-validation. All 15 measurements from a mouse stay in the same fold, so the test fold contains mice the model has never seen. Within each fold, the pipeline learns median imputation and standardization from the training rows, then fits class-weighted logistic regression.
+Both models use three-fold stratified group cross-validation. All 15 measurements from a mouse stay in the same fold, so the test fold contains mice the model has never seen. Within each fold, the pipeline learns median imputation and standardization from the training rows, then fits class-weighted logistic regression. The dummy classifier predicts the most frequent class in each training fold.
 
 ## Preliminary results
+
+The table shows mean scores across the three folds. Both metrics are calculated on individual measurement rows from held-out mice.
+
+| Model | Balanced accuracy | Macro F1 |
+| --- | ---: | ---: |
+| Logistic regression | 64.9% | 64.3% |
+| Dummy (most frequent) | 12.5% | 2.8% |
+
+### Logistic regression by fold
 
 | Held-out fold | Balanced accuracy | Macro F1 |
 | --- | ---: | ---: |
 | 1 | 61.0% | 61.2% |
 | 2 | 65.8% | 65.7% |
 | 3 | 67.9% | 66.1% |
-| **Mean** | **64.9%** | **64.3%** |
 
-These are the saved modeling notebook scores for individual measurement rows from held-out mice. With 72 animals in a single dataset, the estimates are preliminary. The next evaluation will compare logistic regression with a dummy classifier on the same folds, average held-out class probabilities within each mouse, and report a confusion matrix and scores using one prediction per mouse.
+With 72 animals in a single dataset, the estimates are preliminary.
+
+## Next evaluation
+
+Average each model’s 15 held-out class probability vectors per mouse, then use one prediction per mouse to calculate balanced accuracy, macro F1, and a confusion matrix.
 
 ## Run the notebooks
 
@@ -41,6 +53,6 @@ python -m jupyterlab
 ```
 
 1. [Data audit](notebooks/01_data_audit.ipynb) checks the experimental units, class balance, missing values, and feature distributions.
-2. [Group-aware modeling](notebooks/02_group_aware_modeling.ipynb) builds and evaluates the logistic regression pipeline. It loads the source data independently and can be run on its own.
+2. [Group-aware modeling](notebooks/02_group_aware_modeling.ipynb) compares the logistic regression pipeline with the dummy classifier. It loads the source data independently and can be run on its own.
 
 The repository code is available under the [MIT License](LICENSE).
