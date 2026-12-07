@@ -1,3 +1,4 @@
 Model,Balanced accuracy (%),Macro F1 (%)
 Logistic regression,69.7,69.0
 Dummy (most frequent),11.2,4.8
+Decision tree (depth 3),47.8,44.6
