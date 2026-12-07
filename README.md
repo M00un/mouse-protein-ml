@@ -1,6 +1,6 @@
 # Mouse protein expression classification
 
-Can 77 protein-expression measurements from the cerebral cortex identify which of eight experimental groups a previously unseen mouse belongs to? This project uses the [UCI Mice Protein Expression dataset](https://archive.ics.uci.edu/dataset/342/mice+protein+expression) to compare logistic regression with a most-frequent-class baseline on held-out mice.
+Can 77 protein-expression measurements from the cerebral cortex identify which of eight experimental groups a previously unseen mouse belongs to? This project uses the [UCI Mice Protein Expression dataset](https://archive.ics.uci.edu/dataset/342/mice+protein+expression) to compare logistic regression, a shallow decision tree, and a most-frequent-class baseline on held-out mice.
 
 ## Dataset
 
@@ -16,7 +16,7 @@ Each class contains 7–10 mice. Genotype, treatment, and behavior define the cl
 
 ## Modeling and validation
 
-Both models use three-fold stratified group cross-validation. All 15 measurements from a mouse stay in the same fold, so the test fold contains mice the model has never seen. Within each fold, the pipeline learns median imputation and standardization from the training rows, then fits class-weighted logistic regression. The dummy classifier predicts the most frequent class in each training fold. Each fold uses 48 training mice and 24 test mice, with zero overlap.
+All three models use the same three stratified, mouse-grouped cross-validation folds. All 15 measurements from a mouse stay in the same fold, so the test fold contains mice the model has never seen. Logistic regression uses median imputation, standardization, and class weights. The decision tree uses median imputation and class weights, with its maximum depth fixed at three. Each pipeline learns its preprocessing from the training fold. The dummy classifier predicts the most frequent class in that fold. Each fold uses 48 training mice and 24 test mice, with zero overlap.
 
 ## Results
 
@@ -28,8 +28,9 @@ For each model, the 15 held-out predictions for a mouse are combined by averagin
 | --- | ---: | ---: |
 | Logistic regression | 69.7% | 69.0% |
 | Dummy (most frequent) | 11.2% | 4.8% |
+| Decision tree (depth 3) | 47.8% | 44.6% |
 
-Logistic regression correctly classified 50 of 72 mice. The lowest recall was for `t-SC-m`, with 4 of 9 mice correctly classified.
+Logistic regression performed best overall, correctly classifying 50 of 72 mice. The decision tree identified 8 of 9 mice in class `t-SC-m`, compared with 4 of 9 for logistic regression. The tree also assigned that label to seven mice from other classes, compared with two for logistic regression.
 
 ### Individual measurement rows
 
@@ -50,7 +51,7 @@ These scores were calculated separately on individual rows from held-out mice an
 
 ## Saved results
 
-- [Mouse-level scores](results/mouse_level_scores.csv) compares both models.
+- [Mouse-level scores](results/mouse_level_scores.csv) contains the exported comparison scores.
 - [Mouse-level confusion matrix](results/mouse_level_confusion_matrix.csv) counts true and predicted classes for logistic regression.
 - [Cross-validation split summary](results/mouse_cv_splits.csv) records the training and test mouse counts and their overlap in every fold.
 
@@ -70,6 +71,6 @@ python -m jupyterlab
 ```
 
 1. [Data audit](notebooks/01_data_audit.ipynb) checks the experimental units, class balance, missing values, and feature distributions.
-2. [Group-aware modeling](notebooks/02_group_aware_modeling.ipynb) compares the two models, evaluates one prediction per mouse, and exports the score table and confusion matrix. Open it and run all cells from top to bottom to regenerate both CSVs.
+2. [Group-aware modeling](notebooks/02_group_aware_modeling.ipynb) compares the three models, evaluates one prediction per mouse, and exports a score table and the logistic regression confusion matrix. Open it and run all cells from top to bottom to regenerate both CSVs.
 
 The repository code is available under the [MIT License](LICENSE).
