@@ -32,6 +32,10 @@ For each model, the 15 held-out predictions for a mouse are combined by averagin
 
 Logistic regression performed best overall, correctly classifying 50 of 72 mice. The decision tree identified 8 of 9 mice in class `t-SC-m`, compared with 4 of 9 for logistic regression. The tree also assigned that label to seven mice from other classes, compared with two for logistic regression.
 
+![Mouse-level confusion matrix for logistic regression](figures/mouse_level_confusion_matrix.svg)
+
+Rows show the true class, columns show the predicted class, and each cell counts mice. Correct predictions appear on the diagonal.
+
 ### Individual measurement rows
 
 These scores were calculated separately on individual rows from held-out mice and averaged across the three folds.
