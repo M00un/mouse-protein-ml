@@ -16,18 +16,31 @@ Each class contains 7–10 mice. Genotype, treatment, and behavior define the cl
 
 ## Modeling and validation
 
-Both models use three-fold stratified group cross-validation. All 15 measurements from a mouse stay in the same fold, so the test fold contains mice the model has never seen. Within each fold, the pipeline learns median imputation and standardization from the training rows, then fits class-weighted logistic regression. The dummy classifier predicts the most frequent class in each training fold.
+Both models use three-fold stratified group cross-validation. All 15 measurements from a mouse stay in the same fold, so the test fold contains mice the model has never seen. Within each fold, the pipeline learns median imputation and standardization from the training rows, then fits class-weighted logistic regression. The dummy classifier predicts the most frequent class in each training fold. Each fold uses 48 training mice and 24 test mice, with zero overlap.
 
-## Preliminary results
+## Results
 
-The table shows mean scores across the three folds. Both metrics are calculated on individual measurement rows from held-out mice.
+### One prediction per mouse
+
+For each model, the 15 held-out predictions for a mouse are combined by averaging its class probabilities and choosing the class with the highest average. The table pools one prediction per mouse across the three folds.
+
+| Model | Balanced accuracy | Macro F1 |
+| --- | ---: | ---: |
+| Logistic regression | 69.7% | 69.0% |
+| Dummy (most frequent) | 11.2% | 4.8% |
+
+Logistic regression correctly classified 50 of 72 mice. The lowest recall was for `t-SC-m`, with 4 of 9 mice correctly classified.
+
+### Individual measurement rows
+
+These scores were calculated separately on individual rows from held-out mice and averaged across the three folds.
 
 | Model | Balanced accuracy | Macro F1 |
 | --- | ---: | ---: |
 | Logistic regression | 64.9% | 64.3% |
 | Dummy (most frequent) | 12.5% | 2.8% |
 
-### Logistic regression by fold
+#### Logistic regression by fold
 
 | Held-out fold | Balanced accuracy | Macro F1 |
 | --- | ---: | ---: |
@@ -35,11 +48,15 @@ The table shows mean scores across the three folds. Both metrics are calculated 
 | 2 | 65.8% | 65.7% |
 | 3 | 67.9% | 66.1% |
 
-With 72 animals in a single dataset, the estimates are preliminary.
+## Saved results
 
-## Next evaluation
+- [Mouse-level scores](results/mouse_level_scores.csv) compares both models.
+- [Mouse-level confusion matrix](results/mouse_level_confusion_matrix.csv) counts true and predicted classes for logistic regression.
+- [Cross-validation split summary](results/mouse_cv_splits.csv) records the training and test mouse counts and their overlap in every fold.
 
-Average each model’s 15 held-out class probability vectors per mouse, then use one prediction per mouse to calculate balanced accuracy, macro F1, and a confusion matrix.
+## Limitations
+
+The evaluation uses 72 mice from one dataset, with 7–10 animals per class. A few errors can substantially change the recall for a class. Performance on an independent group of mice remains unknown.
 
 ## Run the notebooks
 
@@ -53,6 +70,6 @@ python -m jupyterlab
 ```
 
 1. [Data audit](notebooks/01_data_audit.ipynb) checks the experimental units, class balance, missing values, and feature distributions.
-2. [Group-aware modeling](notebooks/02_group_aware_modeling.ipynb) compares the logistic regression pipeline with the dummy classifier. It loads the source data independently and can be run on its own.
+2. [Group-aware modeling](notebooks/02_group_aware_modeling.ipynb) compares the two models, evaluates one prediction per mouse, and exports the score table and confusion matrix. Open it and run all cells from top to bottom to regenerate both CSVs.
 
 The repository code is available under the [MIT License](LICENSE).
