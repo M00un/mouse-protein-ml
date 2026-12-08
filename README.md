@@ -53,9 +53,13 @@ These scores were calculated separately on individual rows from held-out mice an
 | 2 | 65.8% | 65.7% |
 | 3 | 67.9% | 66.1% |
 
+![Balanced accuracy and macro F1 for all three models](figures/mouse_level_model_scores.png)
+
 ### Sensitivity to the train/test split
 
 With the logistic regression settings fixed, we repeated the three-fold, mouse-grouped evaluation using random seeds 0 through 19. Each repeat scored one held-out prediction per mouse. Median balanced accuracy was 67.4%, with scores ranging from about 56% to 74% across the 20 repeats.
+![Logistic regression scores across 20 mouse-grouped reruns](figures/mouse_split_sensitivity.png)
+
 
 ## Saved results
 
