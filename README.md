@@ -31,6 +31,7 @@ For each model, the 15 held-out predictions for a mouse are combined by averagin
 | Decision tree (depth 3) | 47.8% | 44.6% |
 
 Logistic regression performed best overall, correctly classifying 50 of 72 mice. The decision tree identified 8 of 9 mice in class `t-SC-m`, compared with 4 of 9 for logistic regression. The tree also assigned that label to seven mice from other classes, compared with two for logistic regression.
+![Balanced accuracy and macro F1 for all three models](figures/mouse_level_model_scores.png)
 
 ![Mouse-level confusion matrix for logistic regression](figures/mouse_level_confusion_matrix.svg)
 
@@ -53,7 +54,6 @@ These scores were calculated separately on individual rows from held-out mice an
 | 2 | 65.8% | 65.7% |
 | 3 | 67.9% | 66.1% |
 
-![Balanced accuracy and macro F1 for all three models](figures/mouse_level_model_scores.png)
 
 ### Sensitivity to the train/test split
 
@@ -78,7 +78,7 @@ With Python 3 and Git installed, run the following commands. The notebooks fetch
 ```bash
 git clone https://github.com/M00un/mouse-protein-ml.git
 cd mouse-protein-ml
-python -m pip install jupyterlab ipykernel pandas scikit-learn ucimlrepo
+python -m pip install jupyterlab ipykernel pandas scikit-learn ucimlrepo matplotlib
 python -m jupyterlab
 ```
 
