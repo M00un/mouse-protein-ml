@@ -60,7 +60,16 @@ These scores were calculated separately on individual rows from held-out mice an
 With the logistic regression settings fixed, we repeated the three-fold, mouse-grouped evaluation using random seeds 0 through 19. Each repeat scored one held-out prediction per mouse. Median balanced accuracy was 67.4%, with scores ranging from about 56% to 74% across the 20 repeats.
 ![Logistic regression scores across 20 mouse-grouped reruns](figures/mouse_split_sensitivity.png)
 
+### Why the split must be by mouse
 
+Using the same logistic regression pipeline, we repeated the row-level evaluation with measurement rows shuffled across folds instead of grouped by mouse.
+
+| How the data was split | Mice in both training and test (each fold) | Balanced accuracy | Macro F1 |
+| --- | ---: | ---: | ---: |
+| Keep each mouse's rows together | 0 | 64.9% | 64.3% |
+| Shuffle individual measurement rows | 72 | 98.8% | 98.8% |
+
+When rows are shuffled, every test mouse also contributes measurements to training, so the model is partly recognising mice it has already seen. Treating the 15 repeated measurements per mouse as independent inflated balanced accuracy by about 34 percentage points.
 ## Saved results
 
 - [Mouse-level scores](results/mouse_level_scores.csv) contains the exported comparison scores.
@@ -83,6 +92,5 @@ python -m jupyterlab
 ```
 
 1. [Data audit](notebooks/01_data_audit.ipynb) checks the experimental units, class balance, missing values, and feature distributions.
-2. [Group-aware modeling](notebooks/02_group_aware_modeling.ipynb) compares the three models, evaluates one prediction per mouse, and exports a score table and the logistic regression confusion matrix. Open it and run all cells from top to bottom to regenerate both CSVs.
-
+2. [Group-aware modeling](notebooks/02_group_aware_modeling.ipynb) compares the three models, evaluates one prediction per mouse, checks the stability of the result across 20 random splits, and demonstrates the effect of data leakage. Run all cells from top to bottom to regenerate the CSV files in `results/` and the figures in `figures/`.
 The repository code is available under the [MIT License](LICENSE).
