@@ -78,7 +78,7 @@ With Python 3 and Git installed, run the following commands. The notebooks fetch
 ```bash
 git clone https://github.com/M00un/mouse-protein-ml.git
 cd mouse-protein-ml
-python -m pip install jupyterlab ipykernel pandas scikit-learn ucimlrepo matplotlib
+python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 

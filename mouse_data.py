@@ -17,22 +17,6 @@ def load_dataset():
         raise ValueError(f"The downloaded CSV has an unexpected checksum: {checksum}")
 
     return pd.read_csv(BytesIO(contents))
-import sys
-from pathlib import Path
 
-import pandas as pd
-
-
-project_dir = Path.cwd()
-
-if project_dir.name == "notebooks":
-    project_dir = project_dir.parent
-
-if str(project_dir) not in sys.path:
-    sys.path.insert(0, str(project_dir))
-
-from mouse_data import load_dataset
-
-data = load_dataset()
 
 
