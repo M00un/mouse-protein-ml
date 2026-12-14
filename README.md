@@ -82,7 +82,7 @@ The evaluation uses 72 mice from one dataset, with 7–10 animals per class. A f
 
 ## Run the notebooks
 
-With Python 3 and Git installed, run the following commands. The notebooks fetch the data from UCI, so they need an internet connection.
+With Python 3.12 and Git installed, run the following commands. The notebooks fetch the data from UCI, so they need an internet connection.
 
 ```bash
 git clone https://github.com/M00un/mouse-protein-ml.git
